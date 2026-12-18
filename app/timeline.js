@@ -53,6 +53,7 @@
     body.append(el('p', null, m.characteristics));
     if (m.instruments) body.append(el('p', 'inst', '악기: ' + m.instruments));
     if (m.outside) body.append(el('p', 'inst', '교재 밖: ' + m.outside));
+    if (m.note) body.append(el('p', 'inst', '참고: ' + m.note));
     const terms = termsIn(m);
     if (terms.length) {
       const row = el('p', 'words');
@@ -81,7 +82,7 @@
     let shown = 0;
     for (const m of MILESTONES) {
       const c = cards.get(m.id);
-      const text = [m.yearLabel, m.title, m.artists, m.characteristics, m.instruments, m.outside || '', genre[m.genreId].name].join(' ');
+      const text = [m.yearLabel, m.title, m.artists, m.characteristics, m.instruments, m.outside || '', m.note || '', genre[m.genreId].name].join(' ');
       c.hidden = !!(only && (m.out || m.genreId !== only)) || !!(q && !plain(text).includes(q));
       if (!c.hidden) shown++;
     }
