@@ -1,0 +1,146 @@
+/* 공통 메뉴와 요점 화면. 교재 본문 스타일과 섞이지 않게 #site 아래로만 적용한다. */
+:root { --site-acc: #b5402b; --site-mute: #7a746a; --site-line: #8884; --site-card: #8881; }
+@media (prefers-color-scheme: dark) { :root { --site-acc: #e8775f; --site-mute: #a39b8e; } }
+
+#site { display: contents; } /* 탭이 본문을 읽을 때도 위에 붙어 있게 */
+#book [id] { scroll-margin-top: 3.5rem; }
+#site [hidden], #book[hidden] { display: none !important; }
+
+.topbar { display: flex; gap: .3rem; overflow-x: auto; white-space: nowrap; padding: .4rem 0; scrollbar-width: thin; font-size: .85rem; }
+.topbar a { flex: none; padding: .15rem .6rem; border: 1px solid var(--site-line); border-radius: 99px; color: inherit; text-decoration: none; }
+.topbar a.on { background: var(--site-acc); border-color: var(--site-acc); color: #fff; font-weight: bold; }
+
+#site .tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: .4rem; padding: .45rem 0; background: Canvas; border-bottom: 1px solid var(--site-line); }
+#site .tabs button { flex: 1; font: inherit; font-weight: bold; padding: .3rem; cursor: pointer; background: none; color: inherit; border: 1px solid var(--site-line); border-radius: 8px; }
+#site .tabs button[aria-pressed=true] { background: var(--site-acc); border-color: var(--site-acc); color: #fff; }
+
+#review { line-height: 1.55; }
+#review h2, #review h3, #review h4 { scroll-margin-top: 3.5rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+#review h2 { font-size: 1.2rem; color: var(--site-acc); }
+#review h3 { margin: 1.8rem 0 .4rem; font-size: 1.05rem; padding-bottom: .25rem; border-bottom: 2px solid var(--site-acc); }
+#review h4 { justify-content: flex-start; margin: 1rem 0 .35rem; font-size: .92rem; }
+#review h4::before { content: "▸"; color: var(--site-acc); }
+#review .bar { display: flex; gap: .5rem; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 1rem 0 .2rem; }
+#review .prog, #review .note { color: var(--site-mute); font-size: .8rem; }
+#review .note { margin-top: 1.5rem; }
+#review .btn { display: inline-block; background: var(--site-acc); color: #fff; text-decoration: none; font: inherit; font-weight: bold; font-size: .85rem; padding: .4rem .8rem; border: 0; border-radius: 10px; cursor: pointer; }
+#review .btn.line { background: none; color: var(--site-acc); border: 1px solid var(--site-acc); font-size: .75rem; padding: .1rem .6rem; border-radius: 99px; }
+
+#review .glance { display: grid; grid-template-columns: max-content 1fr; gap: .4rem .8rem; margin: .4rem 0; font-size: .9rem; }
+#review .glance dt { font-weight: bold; color: var(--site-acc); }
+#review .glance dd { margin: 0; }
+#review .inst { display: flex; flex-wrap: wrap; gap: .3rem; }
+#review .chip { background: var(--site-card); border: 1px solid var(--site-line); border-radius: 12px; padding: 0 .55rem; font-size: .82rem; }
+
+#review ol { list-style: none; margin: .4rem 0; padding: 0; background: var(--site-card); border: 1px solid var(--site-line); border-radius: 12px; overflow: hidden; }
+#review li { display: flex; align-items: center; gap: .5rem; padding: 0 .7rem; }
+#review li + li { border-top: 1px solid var(--site-line); }
+#review li input { margin: 0; flex: none; width: 18px; height: 18px; accent-color: var(--site-acc); }
+#review .av { flex: none; width: 30px; height: 30px; border-radius: 50%; color: #fff; font-size: .8rem; font-weight: bold; display: flex; align-items: center; justify-content: center; }
+#review .av.unk { background: #fff; color: #888; border: 1.5px dashed #aaa; }
+#review li a.t { flex: 1; min-width: 0; display: block; padding: .55rem 0; color: inherit; text-decoration: none; }
+#review li a.t b { display: block; }
+#review li a.t > span { display: block; color: var(--site-mute); font-size: .8rem; }
+#review li a.sc { flex: none; font-size: .75rem; font-weight: bold; color: var(--site-acc); border: 1px solid var(--site-acc); border-radius: 99px; padding: 0 .5rem; text-decoration: none; }
+#review li a.go { flex: none; color: var(--site-acc); text-decoration: none; padding: .6rem .25rem; }
+#review li a.go.srch { font-size: .8rem; opacity: .7; }
+#review .gbtn { flex: none; }
+#review .gdesc { flex: 0 0 100%; margin: 0 0 .6rem; }
+#review .tag { display: inline-block; font-size: .68rem; font-weight: bold; border-radius: 4px; padding: 0 .35rem; margin-right: .4rem; vertical-align: 1px; }
+#review .tag.r { border: 1px dashed var(--site-acc); color: var(--site-acc); }
+#review .tag.k { background: #c8901a; color: #fff; }
+#review .tag.m { border: 1px solid var(--site-mute); color: var(--site-mute); }
+
+#review .summ { margin: .3rem 0 .5rem; padding: .5rem .75rem; background: var(--site-card); border-left: 3px solid #b9a77a; border-radius: 4px; font-size: .9rem; }
+#review .snd { margin: .3rem 0 .5rem; padding: .5rem .75rem; background: var(--site-card); border-left: 3px solid #6aa0b8; border-radius: 4px; font-size: .85rem; }
+#review .snd div[style] { color: var(--site-mute) !important; }
+#review .snd .notes { display: flex; flex-wrap: wrap; gap: .25rem; margin: .4rem 0; }
+#review .snd .notes span { padding: .1rem .5rem; border-radius: 12px; border: 1px solid #6aa0b8; }
+#review .snd .notes span.on { background: #2f7d9c; color: #fff; }
+#review .snd .notes span.blue { border-style: dashed; }
+#review .snd .row { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .25rem; }
+
+#review details.terms { padding: 0 .7rem; }
+#review details.terms summary { opacity: 1; font-weight: bold; }
+#review details.terms dt { margin-top: .5rem; font-weight: bold; }
+#review details.terms dt a { color: var(--site-acc); }
+#review details.terms dd { margin: 0; font-size: .88rem; }
+
+#review .toc, #book .toc { margin: .8rem 0; padding: .4rem .7rem; border: 1px solid var(--site-line); border-radius: 8px; font-size: .85rem; line-height: 1.9; }
+#review .toc p, #book .toc p { display: flex; flex-wrap: wrap; column-gap: .8rem; margin: .2rem 0; }
+.toc a { color: var(--site-acc); text-decoration: none; }
+.toc a.sec { flex: 0 0 100%; color: inherit; font-weight: bold; }
+
+body.page { max-width: 46rem; margin: 0 auto; padding: 0 1rem 4rem; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: anywhere; color-scheme: light dark; }
+body.page.wide { max-width: 68rem; }
+body.page h1 { font-size: 1.3rem; margin: .6rem 0 0; }
+#review h3 a.ch { color: inherit; text-decoration: none; }
+
+#review table.compare { border-collapse: collapse; width: 100%; font-size: .86rem; }
+#review .compare th, #review .compare td { border: 1px solid var(--site-line); padding: .35rem .5rem; vertical-align: top; text-align: left; }
+#review .compare tbody th { white-space: nowrap; }
+#review .compare a { color: var(--site-acc); }
+#review .compare td.none { color: var(--site-mute); }
+/* 비교·체험: 탭과 청각 체험실 */
+#review > .tabs { position: sticky; top: 0; z-index: 5; display: flex; gap: .4rem; padding: .45rem 0; background: Canvas; border-bottom: 1px solid var(--site-line); }
+#review > .tabs button { flex: 1; font: inherit; font-weight: bold; padding: .3rem; cursor: pointer; background: none; color: inherit; border: 1px solid var(--site-line); border-radius: 8px; }
+#review > .tabs button[aria-pressed=true], #review .bar .chips button[aria-pressed=true] { background: var(--site-acc); border-color: var(--site-acc); color: #fff; }
+#review .bar .chips button { border-bottom: 1px solid var(--site-line); }
+#review details.item { margin: .4rem 0; padding: 0 .7rem; border: 1px solid var(--site-line); border-radius: 8px; background: var(--site-card); }
+#review .item summary { cursor: pointer; padding: .5rem 0; }
+#review .item .ch { display: inline-block; min-width: 2.6rem; color: var(--site-mute); font-size: .8rem; }
+#review .item .score img { max-width: 100%; height: auto; display: block; }
+#review .item .links { display: flex; flex-wrap: wrap; gap: .8rem; font-size: .85rem; }
+#review .item .links a { color: var(--site-acc); text-decoration: none; }
+@media (max-width: 700px) {
+  #review .compare thead { display: none; }
+  #review .compare tr { display: block; margin-bottom: .8rem; border: 1px solid var(--site-line); border-radius: 8px; padding: .2rem .6rem; }
+  #review .compare th, #review .compare td { display: block; border: 0; padding: .15rem 0; }
+  #review .compare td::before { content: attr(data-label) "  "; font-weight: bold; color: var(--site-acc); }
+}
+
+@media (max-width: 480px) {
+  #review li { flex-wrap: wrap; }
+  #review li a.t { flex: 0 0 calc(100% - 4.4rem); }
+  #review li a.t + * { margin-left: 4.4rem; }
+  #review li a.sc, #review li a.go, #review li .gbtn { margin-bottom: .5rem; }
+}
+@media (min-width: 700px) { .topbar { flex-wrap: wrap; } }
+@media print { .topbar, #site .tabs { display: none; } }
+
+/* 첫 화면(타임라인) */
+#review [hidden] { display: none !important; }
+.chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .4rem; margin: .8rem 0 1.4rem; }
+.chapters a { display: block; padding: .35rem .6rem; color: inherit; text-decoration: none; background: var(--site-card); border: 1px solid var(--site-line); border-left: 4px solid hsl(var(--g) 55% 50%); border-radius: 8px; }
+.chapters small { display: block; color: var(--site-mute); }
+.chapters b { font-size: .88rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.chips button { font: inherit; font-size: .8rem; cursor: pointer; padding: .1rem .6rem; background: none; color: inherit; border: 1px solid var(--site-line); border-bottom: 3px solid hsl(var(--g, 0) 55% 50%); border-radius: 8px; }
+.chips button:not([data-g=""])[aria-pressed=true] { background: hsl(var(--g) 55% 38%); color: #fff; }
+.chips button[data-g=""] { border-bottom-width: 1px; }
+.chips button[data-g=""][aria-pressed=true] { background: var(--site-acc); border-color: var(--site-acc); color: #fff; }
+#review input[type=search] { font: inherit; flex: 1; min-width: 0; padding: .35rem .6rem; border: 1px solid var(--site-line); border-radius: 8px; background: Canvas; color: inherit; }
+.ms { margin: .4rem 0; border: 1px solid var(--site-line); border-left: 5px solid hsl(var(--g) 55% 50%); border-radius: 8px; background: var(--site-card); scroll-margin-top: .5rem; }
+.ms summary { cursor: pointer; padding: .45rem .7rem; }
+.ms summary b { display: block; font-size: .95rem; }
+.ms .yr { font-weight: bold; margin-right: .6rem; font-size: .85rem; }
+.ms .gn { color: var(--site-mute); font-size: .78rem; }
+.ms .out { display: inline-block; font-size: .7rem; border: 1px dashed var(--site-mute); color: var(--site-mute); border-radius: 4px; padding: 0 .35rem; }
+.ms .body { padding: 0 .7rem .7rem; font-size: .9rem; }
+.ms .body p { margin: .35rem 0; }
+.ms .who { font-weight: bold; }
+.ms .inst { color: var(--site-mute); font-size: .83rem; }
+.ms .words { display: flex; flex-wrap: wrap; gap: .3rem; }
+.ms .words a { color: var(--site-acc); border: 1px solid var(--site-line); border-radius: 12px; padding: 0 .55rem; text-decoration: none; font-size: .82rem; }
+.ms .rel { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.ms .rel b { font-size: .8rem; color: var(--site-mute); min-width: 4.2rem; }
+.ms .rel button { font: inherit; font-size: .8rem; text-align: left; cursor: pointer; background: none; color: inherit; border: 1px solid var(--site-line); border-left: 3px solid hsl(var(--g) 55% 50%); border-radius: 6px; padding: .05rem .45rem; }
+
+/* 첫 화면: 주소 복사 · 홈 화면에 추가 */
+#home { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+#home button { font: inherit; font-size: .85rem; cursor: pointer; padding: .3rem .7rem; background: var(--site-card); color: inherit; border: 1px solid var(--site-line); border-radius: 8px; }
+#home .panel { flex: 0 0 100%; padding: 0 .7rem; border: 1px solid var(--site-line); border-radius: 8px; font-size: .85rem; }
+#home .panel[hidden] { display: none; }
+#home .addr { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+#home .addr input { flex: 1 1 14rem; min-width: 0; font: inherit; padding: .3rem .5rem; background: Canvas; color: inherit; border: 1px solid var(--site-line); border-radius: 6px; }
+#home .state, #home .note { color: var(--site-mute); }
