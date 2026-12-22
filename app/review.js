@@ -187,26 +187,32 @@ function startChapter() {
   const site = document.getElementById('site'), book = document.getElementById('book');
   const n = +site.dataset.ch;
   const tabs = el('div', 'tabs'), review = el('div'); review.id = 'review';
-  const buttons = ['요점', '본문'].map((t, i) => {
+  const slides = (typeof SLIDES !== 'undefined' && SLIDES[n]) ? slideViewer(n, SLIDES[n]) : null;
+  // 요점은 항상, 슬라이드는 있는 장만, 본문은 휴대폰 서버(serve.js)가 빼지 않을 때만
+  const views = [['요점', review], ...(slides ? [['슬라이드', slides.root]] : []), ...(window.BOOK_HIDDEN ? [] : [['본문', book]])];
+  const buttons = views.map(([t], i) => {
     const b = el('button', null, t); b.type = 'button';
     b.onclick = () => { show(i); scrollTo(0, 0); };
     tabs.append(b); return b;
   });
   function show(i) {
-    review.hidden = i !== 0; book.hidden = i !== 1;
+    views.forEach(([, v], k) => { v.hidden = k !== i; });
     buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-    if (i === 1) stopReview();
+    if (views[i][1] !== review) stopReview();
+    if (slides) slides.active(views[i][1] === slides.root);
   }
   const stopReview = () => { if (window.Sound) stopAud(); };
   function followHash() {
+    const m = location.hash.match(/^#slide-(\d+)$/);
+    if (m && slides) { slides.go(+m[1]); show(views.findIndex(v => v[1] === slides.root)); return; }
     const target = location.hash && document.getElementById(location.hash.slice(1));
     if (!target) return;
     const inBook = book.contains(target);
-    show(inBook ? 1 : 0);
+    show(inBook ? views.findIndex(v => v[1] === book) : 0);
     target.scrollIntoView({ block: inBook && !target.classList.contains('bh') ? 'center' : 'start' });
   }
-  // 휴대폰 서버(serve.js)는 본문을 빼고 보내므로 탭 없이 요점만 보인다
-  site.append(...(window.BOOK_HIDDEN ? [review] : [tabs, review]));
+  if (window.BOOK_HIDDEN) book.hidden = true;
+  site.append(...(views.length > 1 ? [tabs] : []), review, ...(slides ? [slides.root] : []));
   showMenu(site, n);
   viewChapter(review, n);
   const all = book.querySelector('#all') || book.querySelector('h1');
