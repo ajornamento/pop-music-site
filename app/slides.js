@@ -9,8 +9,20 @@ function slideViewer(n, total) {
   prev.type = next.type = 'button';
   img.alt = ''; img.draggable = false;
   stage.append(img);
+  const fs = el('button', 'btn line', '⛶ 전체화면'); fs.type = 'button';
   const bar = el('div', 'nav'); bar.append(prev, count, next);
-  root.append(stage, bar);
+  root.append(stage, bar, fs);
+
+  // 전체화면: 브라우저 전체화면을 시도하고, 안 되는 기기(아이폰 등)는 화면을 덮는 방식으로 대신한다
+  function full(on) {
+    root.classList.toggle('full', on);
+    document.body.style.overflow = on ? 'hidden' : '';
+    fs.textContent = on ? '✕ 닫기' : '⛶ 전체화면';
+    if (on && root.requestFullscreen) root.requestFullscreen().catch(() => {});
+    if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+  fs.onclick = () => full(!root.classList.contains('full'));
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && root.classList.contains('full')) full(false); });
 
   let page = 1, shown = false;
   const preload = p => { if (p >= 1 && p <= total) new Image().src = src(p); };
@@ -42,11 +54,13 @@ function slideViewer(n, total) {
     if (!shown || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (e.key === 'ArrowRight') { go(page + 1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { go(page - 1); e.preventDefault(); }
+    else if (e.key === 'f' || e.key === 'F') full(!root.classList.contains('full'));
+    else if (e.key === 'Escape' && root.classList.contains('full')) full(false);
   });
 
   go(1);
   return {
     root, go,
-    active(on) { shown = on; if (on) go(page); }
+    active(on) { shown = on; if (on) go(page); else if (root.classList.contains('full')) full(false); }
   };
 }

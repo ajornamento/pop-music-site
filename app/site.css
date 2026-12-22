@@ -153,3 +153,9 @@ body.page h1 { font-size: 1.3rem; margin: .6rem 0 0; }
 #slides .count { color: var(--site-mute); font-size: .9rem; }
 #slides .btn { font: inherit; font-size: .9rem; padding: .35rem 1rem; border-radius: 99px; cursor: pointer; background: none; color: var(--site-acc); border: 1px solid var(--site-acc); }
 #slides .btn:disabled { opacity: .35; cursor: default; }
+#slides > .btn { display: block; margin: .6rem auto 0; }
+#slides.full { position: fixed; inset: 0; z-index: 100; margin: 0; padding: .5rem; background: #000; display: flex; flex-direction: column; justify-content: center; gap: .5rem; }
+#slides.full .stage { aspect-ratio: auto; flex: 1; min-height: 0; border: 0; border-radius: 0; background: #000; }
+#slides.full .nav { margin: 0; }
+#slides.full .count { color: #ccc; }
+#slides.full > .btn { margin: 0 auto; }
