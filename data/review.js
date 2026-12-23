@@ -53,9 +53,9 @@ const DETAIL={1:[
    {a:"올리비아 뉴튼 존",t:"Let Me Be There",p:59},{a:"루비나",t:"만날 때와 헤어질 때",p:59,n:"〈Let Me Be There〉 번안곡"},
    {a:"케니 로저스",t:"Sweet Music Man",p:59},{a:"최헌",t:"가수의 어느 날",p:59,n:"〈Sweet Music Man〉 번안곡"},
    {a:"톰 존스",t:"Green, Green Grass of Home",p:59},{a:"조영남",t:"고향의 푸른 잔디",p:59,n:"〈Green, Green Grass of Home〉 번안곡"},
-   {a:"서수남과 하청일",t:"팔도유람",p:59,n:"〈I've Been Everywhere〉 번안곡"},{a:"서유석",t:"철날 때도 됐지",p:59,n:"〈Okie from Muskogee〉 번안곡"},
-   {a:"김씨네",t:"터질거예요",p:59,n:"〈Have I Told You Lately That I Love You〉 번안곡"},{a:"행크 스노우",t:"I've Been Everywhere",p:59},
-   {a:"머를 해거드",t:"Okie from Muskogee",p:59},{a:"짐 리브스",t:"Have I Told You Lately That I Love You",p:59}]},
+   {a:"행크 스노우",t:"I've Been Everywhere",p:59},{a:"서수남과 하청일",t:"팔도유람",p:59,n:"〈I've Been Everywhere〉 번안곡"},
+   {a:"머를 해거드",t:"Okie from Muskogee",p:59},{a:"서유석",t:"철날 때도 됐지",p:59,n:"〈Okie from Muskogee〉 번안곡"},
+   {a:"짐 리브스",t:"Have I Told You Lately That I Love You",p:59},{a:"김씨네",t:"터질거예요",p:59,n:"〈Have I Told You Lately That I Love You〉 번안곡"}]},
   {h:"감상 가이드",songs:[{k:"The Dance",p:60}]}]}
 ],3:[
  {sec:"1. 블루스의 탄생",subs:[
