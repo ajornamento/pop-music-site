@@ -27,6 +27,7 @@ function topMenu(current) {
   add('감상곡', '감상.html', current === 'songs');
   add('비교·체험', '비교.html', current === 'compare');
   add('사전', '사전.html', current === 'dict');
+  add('퀴즈', '퀴즈.html', current === 'quiz');
   return bar;
 }
 

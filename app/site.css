@@ -159,3 +159,21 @@ body.page h1 { font-size: 1.3rem; margin: .6rem 0 0; }
 #slides.full .nav { margin: 0; }
 #slides.full .count { color: #ccc; }
 #slides.full > .btn { margin: 0 auto; }
+
+/* 용어 퀴즈 */
+.quizbar { display: flex; gap: .5rem; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 1rem 0 .6rem; }
+.quizbar .prog { color: var(--site-mute); font-size: .85rem; }
+.quizbar .chips button:disabled { opacity: .4; cursor: default; }
+.quizcard { background: var(--site-card); border: 1px solid var(--site-line); border-radius: 12px; padding: 1rem; }
+.quizcard .qmeta { color: var(--site-acc); font-size: .8rem; font-weight: bold; }
+.quizcard .qtext { margin: .5rem 0 1rem; font-size: 1.05rem; line-height: 1.6; }
+.qchoices { display: grid; gap: .5rem; }
+.qc { font: inherit; text-align: left; padding: .6rem .8rem; cursor: pointer; background: Canvas; color: inherit; border: 1px solid var(--site-line); border-radius: 10px; }
+.qc:not(:disabled):hover { border-color: var(--site-acc); }
+.qc.ok { border-color: #2e9d57; background: #2e9d5726; font-weight: bold; }
+.qc.bad { border-color: #d64545; background: #d6454526; }
+.quizfoot { margin: .8rem 0; display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; }
+.quizfoot .qinfo { font-size: .9rem; }
+.quizfoot .qinfo.ok b { color: #2e9d57; }
+.quizfoot .qinfo.bad b { color: #d64545; }
+.quizfoot .btn { display: inline-block; background: var(--site-acc); color: #fff; font: inherit; font-weight: bold; padding: .45rem 1.2rem; border: 0; border-radius: 10px; cursor: pointer; }
